@@ -2,9 +2,9 @@
 
 ## Documentation
 
-* API  ([ru](Russian/API.Russian.md))
-* [Command Line Interface (CLI) parameters](CLI.md) ([ru](Russian/CLI.Russian.md))
-* [DSL Description and Examples of Patterns](DSL.md) ([ru](Russian/DSL.Russian.md))
+* API
+* [[CLI]]
+* [[DSL]]
 
 ## Articles
 
