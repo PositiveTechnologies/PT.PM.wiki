@@ -189,11 +189,11 @@ located in the **PT.PM.Patterns** project.
 * An example of a pattern serialized in JSON:
     ```JSON
     {
-    "Key": "96",
-    "Name": "Hardcoded Password",
-    "Languages": "CSharp, Java, PHP, PLSQL, TSQL",
-    "DataFormat": "Dsl",
-    "Value": "<[(?i)password]> = <[ \"\\w*\" || null ]>" 
+        "Key": "96",
+        "Name": "Hardcoded Password",
+        "Languages": "CSharp, Java, PHP, PLSQL, TSQL",
+        "DataFormat": "Dsl",
+        "Value": "<[(?i)password]> = <[ \"\\w*\" || null ]>" 
     }
     ```
 * `MatchingResult` — a result of matching a `Pattern` against `UST`.
@@ -213,13 +213,13 @@ located in the **PT.PM.Patterns** project.
 * An example of a matching result serialized in JSON:
     ```JSON
     {
-    "MatchedCode": "rand()",
-    "BeginLine": 60,
-    "BeginColumn": 30,
-    "EndLine": 60,
-    "EndColumn": 36,
-    "PatternKey": "27",
-    "SourceFile": "Patterns.php"
+        "MatchedCode": "rand()",
+        "BeginLine": 60,
+        "BeginColumn": 30,
+        "EndLine": 60,
+        "EndColumn": 36,
+        "PatternKey": "27",
+        "SourceFile": "Patterns.php"
     }
     ```
 * `TextSpan` — a linear text location that contains `Start` and `Length`
@@ -461,10 +461,10 @@ library. The following classes are used to interact with it:
     avoided.
 * `LanguageInfo` information about the language:
     * `Language Language` — the value of the enumeration for a given
-        language (for example, CSharp).
+        language (for example, **CSharp**).
     * `string Title` — the title name of the language (for example,
-        "C\#")
-    * `string[] Extensions` — language extensions (for example, ".cs")
+        **C\#**)
+    * `string[] Extensions` — language extensions (for example, **.cs**)
     * `bool CaseInsensitive` shows if the language is case sensitive
     * `LanguageFlags DependentLanguages` — languages, the source code of
         which may be found within the source code of the given language
