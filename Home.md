@@ -2,7 +2,7 @@
 
 ## Documentation
 
-* API
+* [[API]]
 * [[CLI]]
 * [[DSL]]
 

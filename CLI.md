@@ -46,12 +46,14 @@ DSL description is located in document: [DSL.md](DSL.md).
 
 An example of **Hardcoded Password Pattern**:
 
-    {
-      "Key": "96",
-      "Languages": "CSharp, Java, PHP, PLSQL, TSQL",
-      "DataFormat": "Dsl",
-      "Value": "<[(?i)password]> = <[ \"\\w*\" || null ]>" 
-    }
+```Json
+{
+  "Key": "96",
+  "Languages": "CSharp, Java, PHP, PLSQL, TSQL",
+  "DataFormat": "Dsl",
+  "Value": "<[(?i)password]> = <[ \"\\w*\" || null ]>" 
+}
+```
 
 JSON backslash (**\\**) and double-quote mark (**"**) characters should be
 escaped with a backslash **\\**. Actually, Value looks more simple:
