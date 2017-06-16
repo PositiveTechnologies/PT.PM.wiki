@@ -427,7 +427,7 @@ public UstNode VisitIfStatement(PHPParser.IfStatementContext context)
 
 При работе PT.PM использует шаблоны, которые можно задавать как в коде (на C#), 
 так и с помощью разработанного предметно-ориентированного язык DSL, 
-описание которого можно также найти в [вики](DSL.Russian.md).
+описание которого можно также найти в документе [[DSL.Russian]].
 
 В настоящий момент тестировать движок PT.PM можно следующими способами:
 
@@ -439,12 +439,12 @@ public UstNode VisitIfStatement(PHPParser.IfStatementContext context)
 код и его можно подключать как [NuGet пакет](https://www.nuget.org/packages/PT.PM/). 
 Доступны и ночные сборки через источник
 [https://ci.appveyor.com/nuget/pt-pm-mk0aj1y5uned](https://ci.appveyor.com/nuget/pt-pm-mk0aj1y5uned).
-С архитектурой и подробном описанием классов можно ознакомиться в [API](API.Russian.md).
+С архитектурой и подробном описанием классов можно ознакомиться в [[API.Russian]].
 
 ### [PT.PM.Cli](https://ci.appveyor.com/project/KvanTTT/pt-pm/build/artifacts)
 
 Представляет собой консольное приложение. 
-Подробное описание всех параметров описано в документе [Cli](Cli.Russian.md).
+Подробное описание всех параметров описано в документе [[Cli.Russian]].
 Обновляется часто, т.к. собирается автоматически с помощью CI системы.
 
 ### [PT.PM.Gui](https://ci.appveyor.com/project/KvanTTT/pt-pm/build/artifacts)
