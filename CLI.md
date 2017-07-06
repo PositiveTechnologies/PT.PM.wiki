@@ -117,3 +117,48 @@ Is error logging required? Default value: **false**.
 ## -v, --version
 
 Is it necessary to output the engine's version? Default value: **true**.
+
+## --dump-ust
+
+Write JSON-serialized universal syntax trees for passed file or files from
+parameter **-f**. By default parameter is not specified.
+
+## --indented-ust
+
+Format the output ust with indents (pretty print) if value is **true** (default) and
+**--dump-ust** parameter specified.
+
+### Indented
+
+```Json
+"Name": {
+  "NodeType": "IdToken",
+  "Id": "getWriter",
+  "TextSpan": {
+    "Start": 489,
+    "End": 498,
+    "Length": 9
+  }
+}
+```
+
+### Not indented
+
+```Json
+"Name":{"NodeType":"IdToken","Id":"getWriter","TextSpan":{"Start":489,"End":498,"Length":9}}
+```
+
+## --text-spans-ust
+
+Add linear text spans info to every node of serialized UST 
+if value is **true** (default) and **--dump-ust** parameter specified.
+
+Sample of text span:
+
+```Json
+"TextSpan": {
+  "Start": 315,
+  "End": 327,
+  "Length": 12
+}
+```
