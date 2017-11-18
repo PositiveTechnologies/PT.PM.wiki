@@ -210,7 +210,9 @@
     * `ConstructorDeclaration` - объявление конструктора
     * `FieldDeclaration` - объявление поля
     * `MethodDeclaration` - объявление метода
+    * `ParameterDeclaration` - объявление параметра
     * `StatementDeclaration` - объявление утверждения
+* `namespaceDeclaration` - объявление пространства имен    
 * `Statement` - инструкция или утверждение (обычно заканчивается точкой с запятой)
     * `BlockStatement` - пример: `{ Statement* }`
     * `BreakStatement` - пример: `break;`
@@ -231,28 +233,33 @@
 * `Expression` - выражение, возвращающее результат (например, вызов функции, арифметический оператор и т.д.)
     * `AnonymousMethodExpression` - анонимная функция
     * `AssignmentExpression` - присваивание `a = b`
+    * `ArrayCreationExpression` - создание массива `a = new[5, 5]` 
     * `BinaryOperatorExpression` - бинарное выражение : `a * b`, `a + b`
     * `CastExpression` - приведение к типу `(type)expr`
     * `ConditionalExpression` - условное выражение `a ? b : c`
     * `IndexerExpression` - индексатор `a[b]`
     * `InvocationExpression` - вызов функции `Target(Args)`
     * `MemberReferenceExpression` - обращение к члену класса `A.B.C`
+    * `MultichildExpression` - искусственное `Expression`, содержащее в себе несколько `Expression`
+    * `ObjectCreateExpression` - создание объекта `new A()`
     * `UnaryOperatorExpression` - унарное выражение `++a`, `!a`
     * `VariableDeclarationExpression` - объявление переменной, `var a = b`
-    * `ObjectCreateExpression` - создание объекта `new A()`
-    * `MultichildExpression` - искусственное `Expression`, содержащее в себе несколько `Expression`
     * `WrapperExpression` - искусственное `Expression`, содержащее в себе узел типа `UstNode`
 * `Token` - конечный узел:
     * `IdToken` - идентификатор 
     * `Literal` - примитивное константное значение:
-        * `IntLiteral` - целое число `42`
+        * `BinaryOperatorLiteral` - бинарный литерал
         * `BooleanLiteral` - `true` или `false`
         * `CommentLiteral` - комментарий `// password="e@jf7!ke"`
         * `FloatLiteral` - вещественное число `42.42`
+        * `IntLiteral` - целое число `42`
+        * `ModifierLiteral` - модификатор типов их членов `static class A`
         * `NullLiteral` - `null`
+        * `ParameterModifierLiteral` - модификатор параметра `int f(const int a)`
         * `StringLiteral` - строка `"hello world"`
-        * `UnaryOperatorLiteral` - унарный литерал
-        * `BinaryOperatorLiteral` - бинарный литерал
+        * `TypeTypeLiteral`
+        * `UnaryOperatorLiteral` - унарный литерал   
+    * `ThisReferenceToken` - `this`         
 * `CollectionNode<TAstNode> : UstNode` - коллекция узлов
     * `EntitiesNode` - коллекция сущностей
     * `ArgsNode` - коллекция аргументов `invocation(a, b, c)`

@@ -291,7 +291,9 @@ node, which is more like a C\# syntax.
     * `ConstructorDeclaration` — constructor declaration
     * `FieldDeclaration` — field declaration
     * `MethodDeclaration` — method declaration
+    * `ParameterDeclaration` - parameter declaration
     * `StatementDeclaration` — statement declaration
+* `namespaceDeclaration` - namespace declaration
 * `Statement` — an instruction or statement (usually ends with a
     semicolon)
     * `BlockStatement` — example: `{ Statement* }`
@@ -318,6 +320,7 @@ node, which is more like a C\# syntax.
     function call, an arithmetic operator, etc.)
     * `AnonymousMethodExpression` — an anonymous function
     * `AssignmentExpression` — an assignment expression `a = b`
+    * `ArrayCreationExpression` - creation of array: `a = new[5, 5]` 
     * `BinaryOperatorExpression` — a binary expression: `a * b`, `a + b`
     * `CastExpression` — conversion to a type `(type)expr`
     * `ConditionalExpression` — a conditional expression `a ? b : c`
@@ -325,25 +328,29 @@ node, which is more like a C\# syntax.
     * `InvocationExpression` — a function call `Target(Args)`
     * `MemberReferenceExpression` — reference to a member of the class
         `A.B.C`
+    * `MultichildExpression` — an artificial `Expression` containing
+        several expressions `Expression`
+    * `ObjectCreateExpression` — creation of an object `new A()`
     * `UnaryOperatorExpression` — an unary expression `++a`, `!a`
     * `VariableDeclarationExpression` — variable declaration,
         `var a = b`
-    * `ObjectCreateExpression` — creation of an object `new A()`
-    * `MultichildExpression` — an artificial `Expression` containing
-        several expressions `Expression`
     * `WrapperExpression` — an artificial `Expression` containing a node
         of a type `UstNode`
 * `Token` — a tail node:
     * `IdToken` — ID
     * `Literal` — a primitive constant value:
+        * `BinaryOperatorLiteral` — a binary literal
+        * `BooleanLiteral` — `true` or `false` 
+        * `CommentLiteral` — a comment `// password="e@jf7!ke"`   
+        * `FloatLiteral` — a floating-point number `42.42`    
         * `IntLiteral` — an integer number `42`
-        * `BooleanLiteral` — `true` or `false`
-        * `CommentLiteral` — a comment `// password="e@jf7!ke"`
-        * `FloatLiteral` — a floating-point number `42.42`
+        * `ModifierLiteral` - modifiers of types and type members `static class A`
+        * `ParameterModifierLiteral` - parameter modifier `int f(const int a)`
         * `NullLiteral` — `null`
         * `StringLiteral` — a string `"hello world"`
+        * `TypeTypeLiteral`
         * `UnaryOperatorLiteral` — an unary literal
-        * `BinaryOperatorLiteral` — a binary literal
+    * `ThisReferenceToken` - `this`      
 * `CollectionNode<TAstNode> : UstNode` — node collection
     * `EntitiesNode` — entities collection
     * `ArgsNode` — the collection of arguments`invocation(a, b, c)`
