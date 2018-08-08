@@ -32,17 +32,17 @@
 
 Other projects:
 
-* PT.PM.Common is an helper shared library.
+* PT.PM.Common is a helper shared library.
 * PT.PM.AntlrUtils are the helper methods for working with ANTLR
     grammars.
 * PT.PM is a common workflow (combining work steps, their timing).
-* PT.PM.Cli is used for interaction with a console. Also it contains
+* PT.PM.Cli is used for interaction with a console. Also, it contains
    an implementation of loggers.
 * PT.PM.Prebuild is a utility for creating parsers from ANTLR grammars
     that takes into consideration the changes in the grammars files.
 * PT.PM.PatternEditor is an editor for creating and checking the user
     patterns. This GUI can be used to check the correctness of grammars
-    and parsing algorithms, convert and match an UST.
+    and parsing algorithms, convert and match a UST.
 
 Unit tests for projects are located in the projects with similar names
 containing the **.Tests** suffix:
@@ -64,10 +64,10 @@ downloaded from GitHub and cached in a local folder.
 
 ## Dependencies
 
-* [FluentCommandLineParser](https://github.com/fclp/fluent-command-line-parser)
+* [CommandLineParser](https://github.com/commandlineparser/commandline)
     is used for parsing command-line arguments.
 * [Microsoft.CodeAnalysis
-    (Roslyn)](https://github.com/dotnet/roslyn)is used for analyzing and
+    (Roslyn)](https://github.com/dotnet/roslyn) is used for analyzing and
     parsing .NET-based languages (C\#).
 * [ANTLR](http://www.antlr.org/) is used for parsing formal languages
     (Java, PHP, PL/SQL, T-SQL, JavaScript, and DSL).
@@ -76,8 +76,6 @@ downloaded from GitHub and cached in a local folder.
 * [NLog](http://nlog-project.org/) is a logging system.
 * [NUnit](http://www.nunit.org/) is a framework for working with unit
     tests.
-* [Moq](https://github.com/Moq/moq4) is a framework for mocking
-    objects in .NET.
 * [Avalonia](https://github.com/AvaloniaUI/Avalonia) is a
     cross-platform .XAML-based NET UI framework.
 * [Graphviz](http://www.graphviz.org/) is used for drawing tree
