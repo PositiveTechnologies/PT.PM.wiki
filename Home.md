@@ -2,9 +2,9 @@
 
 ## Documentation
 
-* [[API]]
-* [[CLI]]
-* [[DSL]]
+* [API](API)
+* [CLI](CLI)
+* [DSL](DSL)
 
 ## Articles
 
