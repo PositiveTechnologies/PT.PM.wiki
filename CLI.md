@@ -6,42 +6,43 @@ case, the following parameters can be specified:
 ## -f, -files
 
 The path to the source code file or directory. PT.PM determines whether
-the path is a file or directory. One of the parameters, **-f** or
-**--p**, must be specified.
+the path is a file or directory. Also, `.zip` archives and archives by link
+are supported (e.g. `https://github.com/PositiveTechnologies/PT.PM/archive/dev.zip`).
 
 ## -l, --languages
 
 Languages to be processed. **CSharp**, **Java**, **Php**, **PlSql**,
-**TSql**, **Aspx**, and **JavaScript** are supported (case-insensitive).
-Whitespace used as a separating character. If the parameter is not
+**TSql**, **Aspx**, **PlSql**, **TSql**, **MySql**, and **JavaScript** are
+supported (case-insensitive).
+Commas (',') used as a separating character. If the parameter is not
 set, the language is determined automatically depending on the
-extension. If the extension is not set, or there is an ambiguity (the
-.sql extension can be both defined as T-SQL and PL/SQL), the algorithm
-try to determine language by file content (a file is parsed and the
-language with less parsing errors is chosen). If the language could not
+extension. If there is an ambiguity (the .sql extension can be both defined as
+T-SQL, PL/SQL and MySql), the algorithm try to determine language by file content
+(a file is parsed and the language with less parsing errors is chosen).
+If the language could not
 be determined for some reason after parsing a file, this file is
 ignored. If JavaScript is specified, JavaScript insertions will be
 processed inside PHP code.
 
-## -p, --patterns
+## --patterns
 
-If the parameter value ends with **.json**, patterns are loaded from the
-passed file name. Otherwise, patterns are loaded from the string. The file
-and string patterns have the same format except that a line is achieved by
-compression and conversion.
+If the parameter value ends with **.json**, patterns are loaded
+from the passed file name. Also, [DSL](DSL) format is supported
+(files ends with **.pattern**).
+Otherwise, patterns are loaded from the string. The file
+and string patterns have the same format.
 
 Each pattern is represented as follows:
+
 * **Key** — pattern ID (`string` or `long`)
 * ***Name*** — \[optionally\] pattern name
 * ***Languages*** — \[optionally\] target pattern languages (**CSharp**,
-**Java**, **PHP**, **PLSQL**, **TSQL**, **JavaScript** a combination
-thereof, for example, **CSharp, Java**). All languages are supported
-by default.
+  **Java**, **PHP**, **PLSQL**, **TSQL**, **MYSQL**, **JavaScript** a combination
+  thereof, for example, **CSharp, Java**). All languages are supported by default.
 * ***DataFormat*** — \[optionally\] format for describing a 
-pattern (**JSON**, **DSL**). Default format: **DSL**.
-DSL description is located in document: [DSL.md](DSL.md).
+  pattern (**JSON**, **DSL**). Default format: **DSL**.
+  DSL description is located in document: [DSL](DSL).
 * **Value**—pattern value in DataFormat.
-* ***CweId*** — \[optionally\] Common Weakness Enumeration Id.
 * ***Description*** — \[optionally\] pattern description.
 
 An example of **Hardcoded Password Pattern**:
@@ -51,7 +52,7 @@ An example of **Hardcoded Password Pattern**:
   "Key": "96",
   "Languages": "CSharp, Java, PHP, PLSQL, TSQL",
   "DataFormat": "Dsl",
-  "Value": "<[(?i)password]> = <[ \"\\w*\" || null ]>" 
+  "Value": "<[(?i)password]> = <[ \"\\w*\" || null ]>"
 }
 ```
 
@@ -59,106 +60,85 @@ JSON backslash (**\\**) and double-quote mark (**"**) characters should be
 escaped with a backslash **\\**. Actually, Value looks more simple:
 `<[(?i)password(?-i)]> = <[ "\w*" || null ]>`.
 
-Compression is performed using the standard `GZipStream.NET` class. When
-converting to base64, the source string is converted into an array of
-bytes using `Encoding.UTF8`; then, the resulting array is compressed.
-Before writing an array to the first four bytes of the resulting array,
-the length of this array is written (this length is used when
-unpacking).
-
 If patterns are not set, the default built-in patterns are used for
-matching.
+matching. It's equivalent to **default** option. If you want to run scan without
+patterns, use **no** option.
 
-If **--p** parameter is set and **-f** parameter is not set,
-pattern validation mode will be activated.
+## --pattern-ids
+
+Patterns to be used. Commas are used as separators. By default all patterns are used.
 
 ## -t, --threads
 
-The maximum number of threads in use. **0** — at the discretion of the OS.
-Default value: **1**.
+The maximum number of threads in use. **0** — at the discretion of the OS (it's default).
 
 ## -s, --stage
 
 Phase at which the parsing is stopped Default value: **match**.
 
-* **read** — file reading
-* **parse** — parsing
-* **convert** — converting to UST
-* **preprocess** — tree preprocessing (calculating arithmetic
-    expressions, joining lines, simplifying patterns)
+* **file** — file reading
+* **language** — detection of language. Not used if no ambiguity.
+* **tokens** tokenize text (only for ANTLR-based parsers).
+* **parsetree** — parsing.
+* **ust** — converting to UST.
 * **match** — matching with patterns
 * **patterns** — mode for checking the patterns
+
+## --not-fold-consts
+
+Do not propagate and fold constants (integers and strings).
+If not defined, the expression `2 + 2 * 2` will be converted to `6`.
 
 ## -m, --memory
 
 Approximate memory consumption (MB) of ANTLR parsers. Default value:
-**500 MB**. ANTLR сaches information on parsing; thus, memory
+**3000 MB**. ANTLR сaches information on parsing; thus, memory
 consumption may increase significantly up to several gigabytes.
 Therefore, it's necessary to clear the cache from time to time.
 
 ## --max-stack-size
 
 The maximum stack size for the thread (in bytes). Used if the StackOverflow
-exception occurred during ANTLR parsing. You can first start parsing of
-a file without this parameter; then, if an exception occurred and the
-process is abruptly interrupted, you can use this parameter (For
+exception occurred during ANTLR parsing. You can first start processing
+without this parameter; then, if an exception occurred and the
+process is abruptly interrupted, you can increase this parameter (For
 example, specify the size of `int.MaxValue / 8`).
+
+## --timeout
+
+Max spent time per file in seconds. By default: endless.
 
 ## --logs-dir
 
 The path to the directory to which the info, errors, and
-matching\_result logs will be written while the engine is running. By
-default, the parameter is set to `%LOCALAPPDATA%\PT.PM\Logs` directory.
+matching_result logs will be written while the engine is running. By
+default, the parameter is set to `%LOCALAPPDATA%\PT.PM` directory.
+
+## --temp-dir
+
+The path to the directory for storing temp files.
+
+## --no-log
+
+Do not log info and error messages.
 
 ## --log-errors
 
 Is error logging required? Default value: **false**.
 
-## -v, --version
+## --version
 
-Is it necessary to output the engine's version? Default value: **true**.
+Shows the version of engine.
 
-## --dump-ust
+## -d, --dump
 
-Write JSON-serialized universal syntax trees for passed file or files from
-parameter **-f**. By default parameter is not specified.
+Specify what intermediate structures should be dumped. Values from `-s`, `--stage`
+parameter are correct.
 
-## --indented-ust
+## -r, --render
 
-Format the output ust with indents (pretty print) if value is **true** (default) and
-**--dump-ust** parameter specified.
+Stages to be rendered (with help of Graphviz library).
 
-### Indented
+## --serialize-format
 
-```Json
-"Name": {
-  "NodeType": "IdToken",
-  "Id": "getWriter",
-  "TextSpan": {
-    "Start": 489,
-    "End": 498,
-    "Length": 9
-  }
-}
-```
-
-### Not indented
-
-```Json
-"Name":{"NodeType":"IdToken","Id":"getWriter","TextSpan":{"Start":489,"End":498,"Length":9}}
-```
-
-## --text-spans-ust
-
-Add linear text spans info to every node of serialized UST 
-if value is **true** (default) and **--dump-ust** parameter specified.
-
-Sample of text span:
-
-```Json
-"TextSpan": {
-  "Start": 315,
-  "End": 327,
-  "Length": 12
-}
-```
+Specify the format of UST serialization: **json** or **msgpack**.
